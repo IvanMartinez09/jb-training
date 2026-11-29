@@ -1,7 +1,7 @@
 {
   "name": "JB Training",
   "short_name": "JB Training",
-  "description": "Ejercicios en video 3D explicados por Juan Becerra.",
+  "description": "Ejercicios en video 3D con la técnica de Juan Becerra.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0a0a0a",
