@@ -72,16 +72,27 @@ svg{display:block}
 .hero .mini b{display:block;color:var(--tx);font-size:15px;font-weight:700}
 
 /* coach */
-.cbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4vw,52px);border-radius:28px;background:linear-gradient(135deg,#151515,#0d0d0d);border:1px solid var(--line2);position:relative;overflow:hidden}
-.cbox::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(252,193,1,.14),transparent 65%)}
-.cbox .big b{display:block;font-size:clamp(96px,14vw,180px);color:var(--y);line-height:.85}
-.cbox .big span{font-size:18px;font-weight:700;color:var(--mu)}
-.cbox h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:12px}
-.cbox p{color:var(--mu);font-size:17px;max-width:560px}
-.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.creds span{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line2)}
-.creds svg{width:14px;height:14px;color:var(--y)}
-@media(max-width:720px){.cbox{grid-template-columns:1fr}}
+.cbox{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(18px,3vw,36px);border-radius:28px;background:linear-gradient(135deg,#151515,#0d0d0d);border:1px solid var(--line2);position:relative;overflow:hidden}
+.cph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:750/1065;background:#050000}
+.cph img{width:100%;height:100%;object-fit:cover;display:block}
+.cph::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(10,10,10,.95))}
+.cph .yrs{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;align-items:flex-end;gap:10px}
+.cph .yrs b{font-size:clamp(64px,8vw,96px);color:var(--y);line-height:.8}
+.cph .yrs span{font-size:14px;font-weight:700;max-width:120px;line-height:1.2;margin-bottom:4px}
+.cinfo h2{font-size:clamp(36px,4.6vw,58px);margin-bottom:18px}
+.cv{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.cv li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--mu)}
+.cv li b{color:var(--tx)}
+.cv svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--ydim);color:var(--y);margin-top:2px}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.areas div{padding:16px;border-radius:16px;background:var(--s2);border:1px solid var(--line)}
+.areas b{display:block;font-size:15px;margin-bottom:4px;color:var(--y)}
+.areas p{font-size:13.5px;color:var(--mu);line-height:1.4}
+.certs{margin-top:14px;padding:clamp(18px,3vw,28px);border-radius:24px;background:var(--s1);border:1px solid var(--line)}
+.certs .cimg{border-radius:16px;overflow:hidden;background:#1c0203}
+.certs img{width:100%;display:block}
+@media(max-width:820px){.cbox{grid-template-columns:1fr}.cph{max-width:420px;width:100%;margin:0 auto}}
+@media(max-width:520px){.areas{grid-template-columns:1fr}}
 
 /* phone mockup */
 .phone{position:relative;justify-self:center;width:min(330px,82vw);aspect-ratio:9/18.5;border-radius:46px;background:#050505;border:1px solid var(--line2);padding:12px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 8px #151515,0 0 80px -20px rgba(252,193,1,.25);transform:rotate(3deg);animation:float 7s ease-in-out infinite}
@@ -812,7 +823,7 @@ function renderLanding() {
   <header class="hero">
     <div class="glow"></div>
     <div>
-      <span class="pill"><i>${ic.bolt}</i>Por Juan Becerra · Nutriólogo y entrenador WABBA</span>
+      <span class="pill"><i>${ic.bolt}</i>Por Juan Becerra · Lic. en Nutrición y entrenador WABBA</span>
       <h1 class="it">Entrena con<br><span class="y">técnica.</span><br><span class="ol">No con suerte.</span></h1>
       <p class="lead">Cada ejercicio en <b>video 3D</b> con la técnica y los consejos de <b>Juan Becerra</b>, nutriólogo y entrenador con más de 12 años de experiencia. Paso a paso, errores comunes, músculos que trabaja y tus propias rutinas con temporizador.</p>
       <div class="ctas">
@@ -849,13 +860,30 @@ function renderLanding() {
 
   <section class="sec coach" style="padding-top:0">
     <div class="cbox reveal">
-      <div class="big"><b class="it">+12</b><span>años de experiencia</span></div>
-      <div>
+      <div class="cph">
+        <img src="img/juan-becerra.jpg" alt="Juan Becerra, nutriólogo y entrenador" loading="lazy">
+        <div class="yrs"><b class="it">+12</b><span>años de práctica profesional</span></div>
+      </div>
+      <div class="cinfo">
         <span class="kick">Quién está detrás</span>
         <h2 class="it">Juan Becerra</h2>
-        <p>Nutriólogo y entrenador con más de 12 años de experiencia y diversas certificaciones. Cada ejercicio de la app lleva su técnica, las correcciones que hace en consulta y los consejos que le funcionan a sus pacientes.</p>
-        <div class="creds">${["Nutriólogo", "Entrenador WABBA", "Certificaciones profesionales", "Presencial en Guadalajara y online"].map(t => `<span>${ic.check}${t}</span>`).join("")}</div>
+        <ul class="cv">
+          <li>${ic.check}<span>Licenciado en Nutrición, <b>UNIVA</b> (Universidad del Valle de Atemajac)</span></li>
+          <li>${ic.check}<span>Director de <b>MPN Nutrición y Salud</b></span></li>
+          <li>${ic.check}<span>Experiencia en composición corporal, nutrición y rendimiento</span></li>
+        </ul>
+        <div class="areas">
+          ${[["Recomposición corporal", "Pérdida de grasa, ganancia muscular y mejora de composición corporal."],
+             ["Nutrición deportiva", "Planificación adaptada a entrenamiento, rendimiento y estilo de vida."],
+             ["Fuerza e hipertrofia", "Programación de entrenamiento según nivel, equipo disponible y objetivo."],
+             ["Suplementación y laboratorios", "Orientación nutricional con criterio y revisión de estudios."]]
+            .map(a => `<div><b>${a[0]}</b><p>${a[1]}</p></div>`).join("")}
+        </div>
       </div>
+    </div>
+    <div class="certs reveal">
+      <span class="kick">Certificaciones</span>
+      <div class="cimg"><img src="img/certificaciones.jpg" alt="Certificaciones: WABBA International, INAF, Ingeniería Educativa, CICD Oaxaca, Wellogi, SEP, High Fitness Trainer, Pablo Pizzurno, G-SE" loading="lazy"></div>
     </div>
   </section>
 
